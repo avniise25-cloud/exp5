@@ -1,0 +1,145 @@
+Develop a Program in C for the following operations on Singly Circular Linked List (SCLL) with
+header nodes.
+a. Read the polynomial: degree of the polynomial, terms (coefficient and power).
+b. Represent the Polynomial in one variable based on degree.
+c. Find the sum of two polynomials POLY1 and POLY2 and store the result in POLYSUM.
+Support the program with appropriate functions for each of the above operations.
+
+
+
+#include <stdio.h>
+#include <stdlib.h>
+struct node
+{
+int coeff, exp;
+struct node *link;
+};
+// Insert a node into circular linked list
+struct node *insert(struct node *tail, int c, int e)
+{
+struct node *newnode;
+newnode = (struct node *)malloc(sizeof(struct node));
+newnode->coeff = c;
+newnode->exp = e;
+if(tail == NULL)
+{
+tail = newnode;
+newnode->link = newnode;
+}
+else
+{
+newnode->link = tail->link;
+tail->link = newnode;
+tail = newnode;
+}
+return tail;
+}
+// Read polynomial
+struct node *create()
+{
+struct node *tail = NULL;
+int n, i, c, e;
+printf("Enter number of terms: ");
+scanf("%d", &n);
+for(i = 0; i < n; i++)
+{
+printf("Enter coefficient and exponent: ");
+scanf("%d %d", &c, &e);
+tail = insert(tail, c, e);
+}
+return tail;
+}
+
+// Display polynomial
+void display(struct node *tail)
+{
+struct node *temp;
+if(tail == NULL)
+{
+printf("List is empty");
+return;
+}
+temp = tail->link;
+while(temp != tail)
+{
+printf("%dx^%d + ", temp->coeff, temp->exp);
+temp = temp->link;
+}
+printf("%dx^%d", temp->coeff, temp->exp);
+}
+// Add two polynomials
+struct node *add(struct node *t1, struct node *t2)
+{
+struct node *p, *q, *sum = NULL;
+if(t1 == NULL)
+return t2;
+if(t2 == NULL)
+return t1;
+p = t1->link;
+q = t2->link;
+while(p != NULL && q != NULL)
+{
+if(p->exp == q->exp)
+{
+sum = insert(sum, p->coeff + q->coeff, p->exp);
+if(p == t1)
+p = NULL;
+else
+p = p->link;
+if(q == t2)
+q = NULL;
+else
+q = q->link;
+}
+else if(p->exp > q->exp)
+{
+sum = insert(sum, p->coeff, p->exp);
+if(p == t1)
+p = NULL;
+else
+p = p->link;
+}
+
+else
+{
+sum = insert(sum, q->coeff, q->exp);
+if(q == t2)
+q = NULL;
+else
+q = q->link;
+}
+}
+while(p != NULL)
+{
+sum = insert(sum, p->coeff, p->exp);
+if(p == t1)
+p = NULL;
+else
+p = p->link;
+}
+while(q != NULL)
+{
+sum = insert(sum, q->coeff, q->exp);
+if(q == t2)
+q = NULL;
+else
+q = q->link;
+}
+return sum;
+}
+int main()
+{
+struct node *POLY1 = NULL, *POLY2 = NULL, *POLYSUM = NULL;
+printf("\nEnter POLY1\n");
+POLY1 = create();
+printf("\nEnter POLY2\n");
+POLY2 = create();
+printf("\nPOLY1 = ");
+display(POLY1);
+printf("\nPOLY2 = ");
+display(POLY2);
+POLYSUM = add(POLY1, POLY2);
+printf("\nPOLYSUM = ");
+display(POLYSUM);
+return 0;
+}
