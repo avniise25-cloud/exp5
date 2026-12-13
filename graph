@@ -1,0 +1,141 @@
+A transportation department wants to analyse connectivity between cities. Each city has a City Name and
+cities are interconnected (not necessarily all) with roads. Develop a menu-driven C program with the
+following operations:
+a. Create a graph representing N cities with interconnecting roads.
+b. Display the graph representation.
+c. Print all cities reachable by road from a given city.
+d. Check whether any two given cities are connected via road.
+
+
+
+#include <stdio.h>
+#define MAX 20
+char city[MAX][30];
+int a[MAX][MAX];
+int visited[MAX];
+int n;
+void createGraph()
+{
+int i, j;
+printf("\nEnter number of cities: ");
+scanf("%d", &n);
+printf("\nEnter city names:\n");
+for(i = 1; i <= n; i++)
+{
+scanf("%s", city[i]);
+}
+printf("\nEnter road connections between cities (0 or 1):\n");
+for(i = 1; i <= n; i++)
+{
+for(j = 1; j <= n; j++)
+{
+scanf("%d", &a[i][j]);
+}
+}
+printf("\nGraph created successfully.\n");
+}
+void displayGraph()
+{
+int i, j;
+printf("\nGraph Representation:\n\n");
+printf("%-15s", "City");
+for(i = 1; i <= n; i++)
+{
+printf("%-15s", city[i]);
+}
+printf("\n");
+for(i = 1; i <= n; i++)
+{
+printf("%-15s", city[i]);
+for(j = 1; j <= n; j++)
+{
+printf("%-15d", a[i][j]);
+}
+printf("\n");
+}
+
+}
+void dfs(int v)
+{
+int i;
+visited[v] = 1;
+printf("%s ", city[v]);
+for(i = 1; i <= n; i++)
+{
+if(a[v][i] == 1 && visited[i] == 0)
+{
+dfs(i);
+}
+}
+}
+void reachableCities()
+{
+int start, i;
+for(i = 1; i <= n; i++)
+{
+visited[i] = 0;
+}
+printf("\nEnter starting city index (1 to %d): ", n);
+scanf("%d", &start);
+printf("\nCities reachable from %s are:\n", city[start]);
+dfs(start);
+printf("\n");
+}
+void checkConnection()
+{
+int source, destination, i;
+for(i = 1; i <= n; i++)
+{
+visited[i] = 0;
+}
+printf("\nEnter source city index (1 to %d): ", n);
+scanf("%d", &source);
+printf("Enter destination city index (1 to %d): ", n);
+scanf("%d", &destination);
+dfs(source);
+if(visited[destination] == 1)
+{
+printf("\nCities are connected.\n");
+}
+else
+{
+printf("\nCities are not connected.\n");
+}
+}
+int main()
+{
+int ch;
+while(1)
+{
+printf("\n\n--- CITY CONNECTIVITY ---\n");
+printf("1. Create Graph\n");
+
+printf("2. Display Graph\n");
+printf("3. Print Reachable Cities\n");
+printf("4. Check Connectivity\n");
+printf("5. Exit\n");
+printf("\nEnter your choice: ");
+scanf("%d", &ch);
+switch(ch)
+{
+case 1:
+createGraph();
+break;
+case 2:
+displayGraph();
+break;
+case 3:
+reachableCities();
+break;
+case 4:
+checkConnection();
+break;
+case 5:
+printf("\nExiting...\n");
+return 0;
+default:
+printf("\nInvalid choice.\n");
+}
+}
+return 0;
+}
