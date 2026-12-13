@@ -1,0 +1,221 @@
+6. Develop a Program in C for the following:
+a. Create a Binary Tree (createTree) by inserting integer elements as keys entered by the user in level order.
+b. Implement the following functions:
+i. createTree() – Create a binary tree through key Insertions.
+ii. preorder() – Display the elements using Preorder Traversal.
+iii. inorder() – Display the elements using Inorder Traversal.
+iv. postorder() – Display the elements using Postorder Traversal.
+c. Develop a menu-driven interface with the following options:
+i. Create Binary Tree.
+ii. Display Preorder Traversal.
+iii. Display Inorder Traversal.
+iv. Display Postorder Traversal.
+v. Exit.
+
+
+#include <stdio.h>
+#include <stdlib.h>
+struct BT
+{
+int data;
+struct BT *lchild;
+struct BT *rchild;
+};
+typedef struct BT *NODE;
+/* Create a new node */
+NODE create()
+{
+NODE newnode;
+newnode = (NODE)malloc(sizeof(struct BT));
+if (newnode == NULL)
+{
+printf("Memory allocation failed");
+exit(1);
+}
+printf("Enter key: ");
+scanf("%d", &newnode->data);
+newnode->lchild = NULL;
+newnode->rchild = NULL;
+return newnode;
+}
+/* Insert using Level Order */
+NODE insertLevelOrder(NODE root, NODE newnode)
+{
+NODE queue[100], cur;
+int front = 0, rear = 0;
+if (root == NULL)
+return newnode;
+queue[rear++] = root;
+while (front < rear)
+{
+cur = queue[front++];
+if (cur->lchild == NULL)
+{
+cur->lchild = newnode;
+return root;
+}
+queue[rear++] = cur->lchild;
+if (cur->rchild == NULL)
+{
+cur->rchild = newnode;
+return root;
+}
+queue[rear++] = cur->rchild;
+}
+return root;
+}
+/* Insert using BST - Recursive Method */
+NODE insertBST(NODE root, NODE newnode)
+{
+if (root == NULL)
+{
+return newnode;
+}
+if (newnode->data < root->data)
+{
+root->lchild = insertBST(root->lchild, newnode);
+}
+{
+else if (newnode->data > root->data)
+root->rchild = insertBST(root->rchild, newnode);
+}
+else
+{
+printf("\nDuplicate key not allowed");
+free(newnode);
+}
+return root;
+}
+/* Search in BST */
+void search(NODE root)
+{
+int key;
+NODE cur = root;
+if (root == NULL)
+{
+printf("\nBST is empty");
+return;
+}
+printf("\nEnter key to be searched: ");
+scanf("%d", &key);
+while (cur != NULL)
+{
+if (key == cur->data)
+{
+printf("\nKey is found in BST");
+return;
+}
+{
+else if (key < cur->data)
+cur = cur->lchild;
+}
+else
+{
+cur = cur->rchild;
+}
+}
+printf("\nKey is not found in BST");
+}
+/* Preorder Traversal */
+void preorder(NODE root)
+{
+if (root == NULL)
+return;
+printf("%d ", root->data);
+preorder(root->lchild);
+preorder(root->rchild);
+}
+/* Inorder Traversal */
+void inorder(NODE root)
+{
+if (root == NULL)
+return;
+inorder(root->lchild);
+printf("%d ", root->data);
+inorder(root->rchild);
+}
+/* Postorder Traversal */
+void postorder(NODE root)
+{
+if (root == NULL)
+return;
+postorder(root->lchild);
+postorder(root->rchild);
+printf("%d ", root->data);
+}
+int main()
+{
+int ch, n, i;
+NODE rootBT = NULL, rootBST = NULL, newnode;
+while (1)
+{
+printf("\n\n===== TREE MENU =====");
+printf("\n1. Create Binary Tree (Level Order)");
+printf("\n2. Create BST");
+printf("\n3. Binary Tree Traversals");
+printf("\n4. BST Traversals");
+printf("\n5. Search in BST");
+printf("\n6. Exit");
+printf("\nEnter your choice: ");
+scanf("%d", &ch);
+switch (ch)
+{
+case 1:
+printf("\nEnter number of elements: ");
+scanf("%d", &n);
+for (i = 1; i <= n; i++)
+{
+newnode = create();
+rootBT = insertLevelOrder(rootBT, newnode);
+}
+break;
+case 2:
+printf("\nEnter number of elements: ");
+scanf("%d", &n);
+for (i = 1; i <= n; i++)
+{
+newnode = create();
+rootBST = insertBST(rootBST, newnode);
+}
+break;
+case 3:
+{
+if (rootBT == NULL)
+printf("\nBinary Tree is not created");
+}
+else
+{
+printf("\nPreorder: ");
+preorder(rootBT);
+printf("\nInorder: ");
+inorder(rootBT);
+printf("\nPostorder: ");
+postorder(rootBT);
+}
+break;
+case 4:
+{
+if (rootBST == NULL)
+printf("\nBST is not created");
+}
+else
+{
+printf("\nPreorder: ");
+preorder(rootBST);
+printf("\nInorder: ");
+inorder(rootBST);
+printf("\nPostorder: ");
+postorder(rootBST);
+}
+break;
+case 5:
+search(rootBST);
+break;
+case 6:
+exit(0);
+default:
+printf("\nInvalid choice");
+}
+}
+return 0;
+}
